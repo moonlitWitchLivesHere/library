@@ -12,7 +12,18 @@ class Book:
     isbn: str
     genre: str
     total_copies: int
-    available_copies: int
+    available_copies: int | None = None
+
+    def __post_init__(self):
+        if self.available_copies is None:
+            self.available_copies = self.total_copies
+
+        if self.total_copies < 0:
+            raise ValueError("total_copies не может быть отрицательным")
+        if self.available_copies < 0:
+            raise ValueError("available_copies не может быть отрицательным")
+        if self.available_copies > self.total_copies:
+            raise ValueError("available_copies не может быть больше total_copies")
 
     def __str__(self):
         return (
@@ -30,7 +41,7 @@ class Book:
         return self.available_copies > 0
 
     def borrow_copy(self):
-        if not self.is_available():
+        if self.available_copies <= 0:
             return False
         self.available_copies -= 1
         return True
@@ -39,6 +50,29 @@ class Book:
         if self.available_copies >= self.total_copies:
             return False
         self.available_copies += 1
+        return True
+
+    def update(self, title=None, author=None, year=None, isbn=None, genre=None):
+        if title is not None:
+            if not title.strip():
+                return False
+            self.title = title.strip()
+        if author is not None:
+            if not author.strip():
+                return False
+            self.author = author.strip()
+        if year is not None:
+            if year < 0 or year > 2026:
+                return False
+            self.year = year
+        if isbn is not None:
+            if not isbn.strip():
+                return False
+            self.isbn = isbn.strip()
+        if genre is not None:
+            if not genre.strip():
+                return False
+            self.genre = genre.strip()
         return True
 
     def to_dict(self):
@@ -63,7 +97,7 @@ class Book:
             isbn=data.get('isbn', 'Неизвестен'),
             genre=data.get('genre', 'Неизвестен'),
             total_copies=data.get('total_copies', 0),
-            available_copies=data.get('available_copies', 0)
+            available_copies=data.get('available_copies', None)
         )
 
 @dataclass
@@ -82,6 +116,18 @@ class Reader:
             f'Номер телефона: {self.phone}\n'
             f'Дата и время регистрации: {self.registered_at}'
         )
+    def update(self, name=None, email=None, phone=None):
+        if name is not None:
+            if not name.strip():
+                return False
+            self.name = name.strip()
+        if email is not None:
+            if '@' not in email:
+                return False
+            self.email = email
+        if phone is not None:
+            self.phone = phone.strip()
+        return True
 
     def to_dict(self):
         return {

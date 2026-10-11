@@ -1,0 +1,95 @@
+
+from models import Reader
+class ReaderService:
+    def __init__(self, storage):
+        self.storage = storage
+        self.readers_path = 'readers.json'
+        self.readers = storage.load(self.readers_path, Reader)
+
+    def register(self, name=None, email=None, phone=None):
+        if not name or not name.strip():
+            return None
+
+        if not email or '@' not in email:
+               return None
+        if self.get_by_email(email):
+            return None
+
+        if not phone or not phone.strip():
+            return None
+
+        reader = Reader(
+            id=max([reader.id for reader in self.readers]) + 1 if self.readers else 1,
+            name=name.strip(),
+            email=email.strip().lower(),
+            phone=phone.strip()
+        )
+        self.readers.append(reader)
+        self._save()
+        return reader
+
+    def get(self, reader_id):
+        if reader_id is None:
+            return None
+        for reader in self.readers:
+            if reader.id == reader_id:
+                return reader
+        return None
+
+    def get_by_email(self, email):
+        if not email:
+            return None
+        for reader in self.readers:
+            if reader.email.lower() == email.lower():
+                return reader
+        return None
+
+    def list_all(self):
+        return self.readers.copy()
+
+    def update(self, reader_id, name=None, email=None, phone=None):
+        reader = self.get(reader_id)
+        if not reader:
+            return False
+
+        if email is not None:
+            another_reader = self.get_by_email(email)
+            if another_reader and another_reader.id != reader.id:
+                return False
+
+        if not reader.update(name=name, email=email, phone=phone):
+            return False
+        self._save()
+        return True
+
+    def delete(self, reader_id):
+        if reader_id is None:
+            return False
+        reader = self.get(reader_id)
+        if not reader:
+            return False
+
+        self.readers.remove(reader)
+        self._save()
+        return True
+
+    def _save(self):
+        self.storage.save(self.readers, self.readers_path)
+
+    def search(self, word):
+        if not word:
+            return []
+
+        return [
+            reader for reader in self.readers
+            if word.lower() in reader.name.lower() or word.lower() in reader.email.lower()
+        ]
+
+    def find_by_name(self, name):
+        if not name:
+            return []
+
+        return [reader for reader in self.readers
+                if reader.name.lower() == name.lower()]
+
+
