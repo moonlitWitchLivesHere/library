@@ -15,14 +15,11 @@ class ReaderService:
         if self.get_by_email(email):
             return None
 
-        if not phone or not phone.strip():
-            return None
-
         reader = Reader(
             id=max([reader.id for reader in self.readers]) + 1 if self.readers else 1,
             name=name.strip(),
             email=email.strip().lower(),
-            phone=phone.strip()
+            phone=phone.strip() if phone and phone else None
         )
         self.readers.append(reader)
         self._save()

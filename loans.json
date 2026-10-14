@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "book_id": 1,
+    "reader_id": 1,
+    "borrowed_at": "2026-10-14 23:55:24",
+    "due_date": "2026-10-21 23:55:24",
+    "returned_at": null
+  },
+  {
+    "id": 2,
+    "book_id": 2,
+    "reader_id": 6,
+    "borrowed_at": "2026-10-14 23:55:50",
+    "due_date": "2026-10-28 23:55:50",
+    "returned_at": null
+  },
+  {
+    "id": 3,
+    "book_id": 4,
+    "reader_id": 2,
+    "borrowed_at": "2026-10-14 23:55:59",
+    "due_date": "2026-10-21 23:55:59",
+    "returned_at": null
+  },
+  {
+    "id": 4,
+    "book_id": 6,
+    "reader_id": 4,
+    "borrowed_at": "2026-10-14 23:56:07",
+    "due_date": "2026-10-28 23:56:07",
+    "returned_at": null
+  }
+]

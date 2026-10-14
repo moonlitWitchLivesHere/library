@@ -7,6 +7,86 @@
     "isbn": "978-5-04-118126-0",
     "genre": "роман",
     "total_copies": 3,
+    "available_copies": 2
+  },
+  {
+    "id": 2,
+    "title": "1984",
+    "author": "Оруэлл",
+    "year": 1949,
+    "isbn": "978-5-17-118744-6",
+    "genre": "антиутопия",
+    "total_copies": 2,
     "available_copies": 1
+  },
+  {
+    "id": 3,
+    "title": "Гарри Поттер и философский камень",
+    "author": "Роулинг",
+    "year": 1997,
+    "isbn": "978-5-389-07435-4",
+    "genre": "фэнтези",
+    "total_copies": 5,
+    "available_copies": 4
+  },
+  {
+    "id": 4,
+    "title": "Чистый код",
+    "author": "Мартин",
+    "year": 2008,
+    "isbn": "\\978-5-4461-0960-9",
+    "genre": "программирование",
+    "total_copies": 2,
+    "available_copies": 1
+  },
+  {
+    "id": 5,
+    "title": "Три товарища",
+    "author": "Ремарк",
+    "year": 1936,
+    "isbn": "978-5-17-103398-9",
+    "genre": "роман",
+    "total_copies": 4,
+    "available_copies": 2
+  },
+  {
+    "id": 6,
+    "title": "Преступление и наказание",
+    "author": "Достоевский",
+    "year": 1866,
+    "isbn": "978-5-04-116280-1",
+    "genre": "роман",
+    "total_copies": 4,
+    "available_copies": 3
+  },
+  {
+    "id": 7,
+    "title": "Атлант расправил плечи",
+    "author": "Рэнд",
+    "year": 1957,
+    "isbn": "Неизвестен",
+    "genre": "Неизвестен",
+    "total_copies": 2,
+    "available_copies": 2
+  },
+  {
+    "id": 8,
+    "title": "Гарри Поттер и Тайная комната",
+    "author": "Роулинг",
+    "year": 1998,
+    "isbn": "978-5-389-07436-1",
+    "genre": "фэнтези",
+    "total_copies": 3,
+    "available_copies": 3
+  },
+  {
+    "id": 9,
+    "title": "Опиумная война",
+    "author": "Ребекка Куанг",
+    "year": 2021,
+    "isbn": "Неизвестен",
+    "genre": "Неизвестен",
+    "total_copies": 3,
+    "available_copies": 3
   }
 ]

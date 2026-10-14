@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from multiprocessing.resource_tracker import register
+
 
 
 @dataclass
@@ -96,7 +96,7 @@ class Book:
             year=data.get('year', 0),
             isbn=data.get('isbn', 'Неизвестен'),
             genre=data.get('genre', 'Неизвестен'),
-            total_copies=data.get('total_copies', 0),
+            total_copies=data.get('total_copies', 1),
             available_copies=data.get('available_copies', None)
         )
 
@@ -114,7 +114,7 @@ class Reader:
             f'Имя: {self.name}\n'
             f'Почта: {self.email}\n'
             f'Номер телефона: {self.phone}\n'
-            f'Дата и время регистрации: {self.registered_at}'
+            f'Дата и время регистрации: {self.registered_at.strftime("%d/%m/%Y %H:%M")}'
         )
     def update(self, name=None, email=None, phone=None):
         if name is not None:
@@ -122,11 +122,11 @@ class Reader:
                 return False
             self.name = name.strip()
         if email is not None:
-            if '@' not in email:
+            if '@' not in email or not email.strip():
                 return False
-            self.email = email
+            self.email = email.strip().lower()
         if phone is not None:
-            self.phone = phone.strip()
+            self.phone = phone.strip() if phone.strip() else None
         return True
 
     def to_dict(self):
@@ -145,8 +145,8 @@ class Reader:
             id=data.get('id', 0),
             name=data.get('name', 'Неизвестно'),
             email=data.get('email', 'Неизвестно'),
-            phone=data.get('phone', 'Неизвестен'),
-            registered_at=datetime.strptime(registered, "%Y-%m-%d %H:%M:%S") if registered else None
+            phone=data.get('phone', None),
+            registered_at=datetime.strptime(registered, "%Y-%m-%d %H:%M:%S") if registered else datetime.now()
         )
 
 @dataclass
@@ -154,33 +154,39 @@ class Loan:
     id: int
     book_id: int
     reader_id: int
-    borrowed_at: datetime
-    due_date: datetime
+    borrowed_at: datetime = field(default_factory=datetime.now)
+    due_date: datetime = field(default_factory=lambda: datetime.now() + timedelta(days=14))
     returned_at: datetime | None = None
 
     def __str__(self):
-        return (
-            f'| ID: {self.id}\n'
+        result =  (
+            f'| ID выдачи: {self.id}\n'
             f'| ID книги: {self.book_id}\n'
             f'| ID читателя: {self.reader_id}\n'
-            f'| Выдана: {self.borrowed_at}\n'
-            f'| Срок сдачи: {self.due_time}\n'
-            f'| Возвращена: {self.returned_at}'
-        )
+            f'| Выдана: {self.borrowed_at.strftime("%d/%m/%Y %H:%M")}\n'
+            f'| Срок сдачи: {self.due_date.strftime("%d/%m/%Y %H:%M")}'
+                )
+        if self.returned_at:
+            result += f'\n| Возвращена: {self.returned_at.strftime("%d/%m/%Y %H:%M")}'
+        else:
+            result += f'\n| Статус: НА РУКАХ'
+            if self.is_overdue():
+                result += f'\n| ПРОСРОЧЕНА'
+        return result
 
     def is_returned(self):
-        if self.is_returned():
-            return False
-        self.returned_at = datetime.now()
-        return True
+        return self.returned_at is not None
 
     def is_overdue(self):
-        if self.is_returned():
+        if self.returned_at:
             return False
         return self.due_date < datetime.now()
 
     def return_book(self):
+        if self.is_returned():
+            return False
         self.returned_at = datetime.now()
+        return True
 
     def extend(self, days):
         if self.is_returned():
@@ -188,7 +194,7 @@ class Loan:
         if days <= 0:
             return False
         days_delta = timedelta(days=days)
-        self.due_time += days_delta
+        self.due_date += days_delta
         return True
 
     def to_dict(self):
@@ -196,9 +202,9 @@ class Loan:
             'id': self.id,
             'book_id': self.book_id,
             'reader_id': self.reader_id,
-            'borrowed_at': self.borrowed_at,
-            'due_date': self.due_time,
-            'returned_at': self.returned_at
+            'borrowed_at': self.borrowed_at.strftime("%Y-%m-%d %H:%M:%S"),
+            'due_date': self.due_date.strftime("%Y-%m-%d %H:%M:%S"),
+            'returned_at': self.returned_at.strftime("%Y-%m-%d %H:%M:%S") if self.returned_at else None,
         }
 
     @classmethod
@@ -210,9 +216,9 @@ class Loan:
             id=data.get('id', 0),
             book_id = data.get('book_id', 0),
             reader_id = data.get('reader_id', 0),
-            borrowed_at=datetime.strptime(borrowed, "%Y-%m-%d %H:%M:%S") if borrowed else None,
-            due_date=datetime.strptime(due, "%Y-%m-%d %H:%M:%S") if due else None,
-            returned_at=datetime.strptime(returned_at, "%Y-%m-%d %H:%M:%S") if returned_at else None
+            borrowed_at=datetime.strptime(borrowed, "%Y-%m-%d %H:%M:%S") if borrowed else datetime.now(),
+            due_date=datetime.strptime(due, "%Y-%m-%d %H:%M:%S") if due else datetime.now() + timedelta(days=14),
+            returned_at=datetime.strptime(returned_at, "%Y-%m-%d %H:%M:%S") if returned_at else datetime.now()
         )
 
 

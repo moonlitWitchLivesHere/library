@@ -5,5 +5,40 @@
     "email": "ivan@example.com",
     "phone": "+7-900-000-00-00",
     "registered_at": "2026-10-12 01:02:51"
+  },
+  {
+    "id": 2,
+    "name": "Мария Петрова",
+    "email": "maria@example.com",
+    "phone": "+7-900-444-55-66",
+    "registered_at": "2026-10-14 21:44:47"
+  },
+  {
+    "id": 3,
+    "name": "Пётр Сидоров",
+    "email": "petr@example.com",
+    "phone": "+7-900-777-88-99",
+    "registered_at": "2026-10-14 21:45:03"
+  },
+  {
+    "id": 4,
+    "name": "Николай Кузнецов",
+    "email": "nikolay@example.com",
+    "phone": "+7-900-222-33-44",
+    "registered_at": "2026-10-14 21:48:22"
+  },
+  {
+    "id": 5,
+    "name": "хеда",
+    "email": "dc@mail.com",
+    "phone": "89280018059",
+    "registered_at": "2026-10-14 22:32:12"
+  },
+  {
+    "id": 6,
+    "name": "Сергей Волков",
+    "email": "sergey@example.com",
+    "phone": null,
+    "registered_at": "2026-10-14 23:32:31"
   }
 ]

@@ -77,14 +77,10 @@ class LoanService:
 
         book = self.book_service.get(loan.book_id)
         if not book:
-            loan.return_book()
-            self._save()
-            return True
-
-        if not book.return_copy():
             return False
 
         loan.return_book()
+        book.return_copy()
         self.book_service._save()
         self._save()
         return True
@@ -106,7 +102,7 @@ class LoanService:
         return True
 
     def find_active(self):
-        return [loan for loan in self.loans if not loan.returned_at]
+        return [loan for loan in self.loans if not loan.is_returned()]
 
     def find_by_reader(self, reader_id):
         if reader_id is None:
@@ -139,11 +135,11 @@ class LoanService:
     def count_active(self):
         return len(self.find_active())
 
-    def count_by_reader(self):
-        return len(self.find_active_by_reader())
+    def count_by_reader(self, reader_id):
+        return len(self.find_active_by_reader(reader_id))
 
-    def count_by_book(self):
-        return len(self.find_active_by_book())
+    def count_by_book(self, book_id):
+        return len(self.find_active_by_book(book_id))
 
     def popular_books(self, top_n=5):
         counts = {}

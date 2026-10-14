@@ -12,7 +12,7 @@ class BookService:
         if not author or not author.strip():
             return None
 
-        if year < 0 and year > 2026:
+        if year < 0 or year > 2026:
             return None
 
         if isbn and isbn != 'Неизвестен':
