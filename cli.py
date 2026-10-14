@@ -351,10 +351,10 @@ class CLI:
 
         name = input('Введите новое имя пользователя: ').strip() or None
         email = input('Введите почту: ').strip() or None
-        phone = input('Введите телефон').strip() or None
+        phone = input('Введите телефон: ').strip() or None
 
 
-        if self.reader_service.update(name=name, email=email, phone=phone):
+        if self.reader_service.update(reader_id, name=name, email=email, phone=phone):
             print('Обновлено')
             return
         print("Не удалось обновить (читателя нет, email занят или данные плохие).")
@@ -363,7 +363,7 @@ class CLI:
         reader_id = self._ask_int('Введите ID для удаления')
         if reader_id is None:
             return
-        result = self.reader_service.find_active_by_reader(reader_id)
+        result = self.loan_service.find_active_by_reader(reader_id)
         if result:
             print('Не удается удалить, у пользователя есть активные выдачи! ')
             return

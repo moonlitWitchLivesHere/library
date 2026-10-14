@@ -114,9 +114,7 @@ class LoanService:
             return []
         return [loan for loan in self.loans if loan.book_id == book_id]
 
-    def find_overdue(self, book_id):
-        if book_id is None:
-            return []
+    def find_overdue(self):
         return [loan for loan in self.loans if loan.is_overdue()]
 
     def find_active_by_reader(self, reader_id):

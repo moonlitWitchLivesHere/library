@@ -5,7 +5,7 @@
     "reader_id": 1,
     "borrowed_at": "2026-10-14 23:55:24",
     "due_date": "2026-10-21 23:55:24",
-    "returned_at": null
+    "returned_at": "2026-10-15 00:02:08"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "reader_id": 6,
     "borrowed_at": "2026-10-14 23:55:50",
     "due_date": "2026-10-28 23:55:50",
-    "returned_at": null
+    "returned_at": "2026-10-14 23:59:27"
   },
   {
     "id": 3,
@@ -21,7 +21,7 @@
     "reader_id": 2,
     "borrowed_at": "2026-10-14 23:55:59",
     "due_date": "2026-10-21 23:55:59",
-    "returned_at": null
+    "returned_at": "2026-10-14 23:59:27"
   },
   {
     "id": 4,
@@ -29,6 +29,30 @@
     "reader_id": 4,
     "borrowed_at": "2026-10-14 23:56:07",
     "due_date": "2026-10-28 23:56:07",
+    "returned_at": "2026-10-14 23:59:27"
+  },
+  {
+    "id": 5,
+    "book_id": 2,
+    "reader_id": 3,
+    "borrowed_at": "2026-10-15 00:00:18",
+    "due_date": "2026-10-22 00:00:18",
+    "returned_at": "2026-10-15 00:00:52"
+  },
+  {
+    "id": 6,
+    "book_id": 3,
+    "reader_id": 6,
+    "borrowed_at": "2026-10-15 00:02:35",
+    "due_date": "2025-01-01 12:00:00",
+    "returned_at": "2026-10-15 00:07:01"
+  },
+  {
+    "id": 7,
+    "book_id": 4,
+    "reader_id": 5,
+    "borrowed_at": "2026-10-15 00:07:11",
+    "due_date": "2026-10-20 00:07:11",
     "returned_at": null
   }
 ]

@@ -1,15 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "Мастер и Маргарита (2-е изд.)",
-    "author": "Булгаков",
-    "year": 1967,
-    "isbn": "978-5-04-118126-0",
-    "genre": "роман",
-    "total_copies": 3,
-    "available_copies": 2
-  },
-  {
     "id": 2,
     "title": "1984",
     "author": "Оруэлл",
@@ -21,23 +11,23 @@
   },
   {
     "id": 3,
-    "title": "Гарри Поттер и философский камень",
-    "author": "Роулинг",
+    "title": "Гарри Поттер и Тайная комната",
+    "author": "1998",
     "year": 1997,
     "isbn": "978-5-389-07435-4",
     "genre": "фэнтези",
     "total_copies": 5,
-    "available_copies": 4
+    "available_copies": 3
   },
   {
     "id": 4,
     "title": "Чистый код",
     "author": "Мартин",
     "year": 2008,
-    "isbn": "\\978-5-4461-0960-9",
+    "isbn": "978-5-4461-0960-9",
     "genre": "программирование",
     "total_copies": 2,
-    "available_copies": 1
+    "available_copies": 0
   },
   {
     "id": 5,
