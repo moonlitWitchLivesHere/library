@@ -5,6 +5,10 @@ class ReaderService:
         self.storage = storage
         self.readers_path = 'readers.json'
         self.readers = storage.load(self.readers_path, Reader)
+        self.loan_service = None
+
+    def set_loan_service(self, loan_service):
+        self.loan_service = loan_service
 
     def register(self, name=None, email=None, phone=None):
         if not name or not name.strip():
@@ -70,9 +74,17 @@ class ReaderService:
     def delete(self, reader_id):
         if reader_id is None:
             return False
+
         reader = self.get(reader_id)
-        if not reader:
+
+        if reader is None:
             return False
+
+        if self.loan_service is not None:
+            active_ones = self.loan_service.find_active_by_reader(reader_id)
+
+            if active_ones:
+                return False
 
         self.readers.remove(reader)
         self._save()

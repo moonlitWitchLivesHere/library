@@ -8,6 +8,11 @@ class BookService:
         self.storage = storage
         self.books_path = 'books.json'
         self.books = storage.load(self.books_path, Book)
+        self.loan_storage = None
+
+
+    def set_loan_service(self, loan_service):
+        self.loan_storage = loan_service
 
     def add(self, title, author, year, isbn=None, genre=None, total_copies=None):
         if not isinstance(title, str) or not title.strip():
@@ -95,9 +100,18 @@ class BookService:
     def delete(self, book_id):
         if book_id is None:
             return False
+
         book = self.get(book_id)
-        if not book:
+
+        if book is None:
             return False
+
+        if self.loan_storage is not None:
+            active_loans = self.loan_storage.find_active_by_book(book_id)
+
+            if active_loans:
+                return False
+
         self.books.remove(book)
         self._save()
         return True

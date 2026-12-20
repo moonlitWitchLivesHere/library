@@ -298,19 +298,16 @@ class CLI:
         else:
             print('Не удалось обновить книгу')
 
-
     def _handle_delete_book(self):
         book_id = self._ask_int('Введите ID книги для удаления: ')
+
         if book_id is None:
             return
-        result = self.loan_service.find_active_by_book(book_id)
-        if result:
-            print("Книга на руках, нельзя удалить")
-            return
+
         if self.book_service.delete(book_id):
-            print('Удалено')
+            print('Книга удалена.')
         else:
-            print('Не найдена')
+            print('Не удалось удалить книгу: она не найдена или имеет активные выдачи.')
 
     def _handle_register_reader(self):
         name = self._ask_str('Введите имя читателя для добавления:')
@@ -355,14 +352,15 @@ class CLI:
         print("Не удалось обновить (читателя нет, email занят или данные плохие).")
 
     def _handle_delete_reader(self):
-        reader_id = self._ask_int('Введите ID для удаления')
+        reader_id = self._ask_int('Введите ID читателя для удаления: ')
+
         if reader_id is None:
             return
-        result = self.loan_service.find_active_by_reader(reader_id)
-        if result:
-            print('Не удается удалить, у пользователя есть активные выдачи! ')
-            return
 
+        if self.reader_service.delete(reader_id):
+            print('Читатель успешно удалён.')
+        else:
+            print('Не удалось удалить читателя: он не найден или имеет активные выдачи.')
         if self.reader_service.delete(reader_id):
             print('Удалено')
             return

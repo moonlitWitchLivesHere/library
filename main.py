@@ -15,7 +15,8 @@ def main():
 
     # 3. LoanService — зависит от BookService и ReaderService
     loan_service = LoanService(storage, book_service, reader_service)
-
+    book_service.set_loan_service(loan_service)
+    reader_service.set_loan_service(loan_service)
     # 4. CLI — получает все три сервиса
     cli = CLI(book_service, reader_service, loan_service)
 
