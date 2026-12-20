@@ -1,5 +1,3 @@
-from turtledemo.clock import display_date_time
-
 from book_service import BookService
 from reader_service import ReaderService
 from loan_service import LoanService
@@ -211,9 +209,6 @@ class CLI:
         year = self._ask_int('Введите год издания книги: ')
         if year is None:
             print("Отменено.")
-            return
-
-        if year <=0 and year > 2026:
             return
 
         isbn = input('ISBN книги (Enter чтобы пропустить): ').strip() or None

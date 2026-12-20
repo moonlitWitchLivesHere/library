@@ -31,14 +31,20 @@ class LoanService:
         return False
 
     def borrow_book(self, book_id, reader_id, days=14):
-        if days is None or days <= 0:
-            return False
+        if (
+                not isinstance(days, int)
+                or isinstance(days, bool)
+                or days <= 0
+        ):
+            return None
 
         book = self.book_service.get(book_id)
+
         if book is None:
                 return None
 
         reader = self.reader_service.get(reader_id)
+
         if reader is None:
             return None
 
@@ -52,6 +58,7 @@ class LoanService:
             return None
 
         now = datetime.now()
+
         loan = Loan(
             id=max([loan.id for loan in self.loans]) + 1 if self.loans else 1,
             book_id=book_id,
@@ -60,9 +67,11 @@ class LoanService:
             due_date=now + timedelta(days=days),
             returned_at=None,
         )
+
         self.loans.append(loan)
         self.book_service._save()
         self._save()
+
         return loan
 
     def return_book(self, loan_id):

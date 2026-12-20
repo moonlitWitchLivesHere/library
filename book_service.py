@@ -1,4 +1,8 @@
+from operator import iadd
+
 from models import Book
+from datetime import datetime
+
 class BookService:
     def __init__(self, storage):
         self.storage = storage
@@ -6,32 +10,52 @@ class BookService:
         self.books = storage.load(self.books_path, Book)
 
     def add(self, title, author, year, isbn=None, genre=None, total_copies=None):
-        if not title or not title.strip():
+        if not isinstance(title, str) or not title.strip():
             return None
 
-        if not author or not author.strip():
+        if not isinstance(author, str) or not author.strip():
             return None
 
-        if year < 0 or year > 2026:
+        if (
+                not isinstance(year, int)
+                or isinstance(year, bool)
+                or year < 0
+                or year > datetime.now().year
+        ):
             return None
 
-        if isbn and isbn != 'Неизвестен':
-            if self.get_by_isbn(isbn):
-                return None
+        if total_copies is None:
+            total_copies = 1
 
-        isbn = isbn or 'Неизвестен'
-        genre = genre or 'Неизвестен'
-        total_copies = total_copies or 1
+        if (
+            not isinstance(total_copies, int)
+            or isinstance(total_copies, bool)
+            or total_copies <= 0
+        ):
+            return None
+
+        if isbn is not None and not isinstance(isbn, str):
+            return None
+
+        if genre is not None and not isinstance(genre, str):
+            return None
+
+        isbn = isbn.strip() if isbn and isbn.strip() else 'Неизвестен'
+        genre = genre.strip() if genre and genre.strip() else 'Неизвестен'
+
+        if isbn != 'Неизвестен' and self.get_by_isbn(isbn):
+            return None
 
         book = Book(
             id=max([book.id for book in self.books]) + 1 if self.books else 1,
-            title=title,
-            author=author,
+            title=title.strip(),
+            author=author.strip(),
             year=year,
             isbn=isbn,
             genre=genre,
             total_copies=total_copies
         )
+
         self.books.append(book)
         self._save()
         return book
@@ -45,8 +69,9 @@ class BookService:
         return None
 
     def get_by_isbn(self, isbn):
-        if not isbn:
+        if not isbn.strip() or not isinstance(isbn, str):
             return None
+
         for book in self.books:
             if book.isbn == isbn: # тут вроде не нужно приводить к одному регистру, но могу ошибаться
                 return book
@@ -57,10 +82,13 @@ class BookService:
 
     def update(self, book_id, title=None, author=None, year=None, isbn=None, genre=None):
         book = self.get(book_id)
-        if not book:
+
+        if book is None:
             return False
+
         if not book.update(title=title, author=author, year=year, isbn=isbn, genre=genre):
             return False
+
         self._save()
         return True
 
@@ -96,7 +124,7 @@ class BookService:
         return [book for book in self.books if book.genre.lower() == genre.lower()]
 
     def find_available(self):
-        return [book for book in self.books if book.is_available]
+        return [book for book in self.books if book.is_available()]
 
     def find_by_year_range(self, start, end):
         if start <= end:

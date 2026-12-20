@@ -34,11 +34,13 @@ class ReaderService:
         return None
 
     def get_by_email(self, email):
-        if not email:
+        if not isinstance(email, str) or not email.strip():
             return None
+
         for reader in self.readers:
             if reader.email.lower() == email.lower():
                 return reader
+
         return None
 
     def list_all(self):
@@ -46,16 +48,22 @@ class ReaderService:
 
     def update(self, reader_id, name=None, email=None, phone=None):
         reader = self.get(reader_id)
-        if not reader:
+
+        if reader is None:
             return False
 
         if email is not None:
+            if not isinstance(email, str) or '@' not in email.strip():
+                return False
+
             another_reader = self.get_by_email(email)
-            if another_reader and another_reader.id != reader.id:
+
+            if another_reader is not None and another_reader.id != reader.id:
                 return False
 
         if not reader.update(name=name, email=email, phone=phone):
             return False
+
         self._save()
         return True
 

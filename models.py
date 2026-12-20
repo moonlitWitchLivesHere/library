@@ -54,25 +54,45 @@ class Book:
 
     def update(self, title=None, author=None, year=None, isbn=None, genre=None):
         if title is not None:
-            if not title.strip():
+            if not title.strip() or not isinstance(title, str):
                 return False
-            self.title = title.strip()
+
         if author is not None:
-            if not author.strip():
+            if not author.strip() or not isinstance(author, str):
                 return False
-            self.author = author.strip()
+
         if year is not None:
-            if year < 0 or year > 2026:
+            if (
+                not isinstance(year, int)
+                or isinstance(year, bool)
+                or year < 0
+                or year > datetime.now().year
+            ):
                 return False
-            self.year = year
+
         if isbn is not None:
-            if not isbn.strip():
+            if not isbn.strip() or not isinstance(isbn, str):
                 return False
-            self.isbn = isbn.strip()
+
         if genre is not None:
-            if not genre.strip():
+            if not genre.strip() or not isinstance(genre, str):
                 return False
+
+        if title is not None:
+            self.title = title.strip()
+
+        if author is not None:
+            self.author = author.strip()
+
+        if year is not None:
+            self.year = year
+
+        if isbn is not None:
+            self.isbn = isbn.strip()
+
+        if genre is not None:
             self.genre = genre.strip()
+
         return True
 
     def to_dict(self):
@@ -212,13 +232,14 @@ class Loan:
         borrowed = data.get('borrowed_at')
         due = data.get('due_date')
         returned_at = data.get('returned_at')
+
         return cls(
             id=data.get('id', 0),
             book_id = data.get('book_id', 0),
             reader_id = data.get('reader_id', 0),
             borrowed_at=datetime.strptime(borrowed, "%Y-%m-%d %H:%M:%S") if borrowed else datetime.now(),
             due_date=datetime.strptime(due, "%Y-%m-%d %H:%M:%S") if due else datetime.now() + timedelta(days=14),
-            returned_at=datetime.strptime(returned_at, "%Y-%m-%d %H:%M:%S") if returned_at else datetime.now()
+            returned_at=datetime.strptime(returned_at, "%Y-%m-%d %H:%M:%S") if returned_at else None
         )
 
 
