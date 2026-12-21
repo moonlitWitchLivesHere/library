@@ -216,16 +216,12 @@ class CLI:
         genre = input('Введите жанр книги (Enter чтобы пропустить): ').strip() or None
 
         total = self._ask_int('Введите количество книг: ')
-        if total:
-            try:
-                total_copies = int(total)
-            except ValueError:
-                print('Это не число. Ставлю 1.')
-                total_copies = 1
-        else:
-            total_copies = 1
 
-        book = self.book_service.add(title=title, author=author, year=year, isbn=isbn, genre=genre, total_copies=total_copies)
+        if total is None:
+            print('Отменено.')
+            return
+
+        book = self.book_service.add(title=title, author=author, year=year, isbn=isbn, genre=genre, total_copies=total)
         if book is None:
             print('Не удалось добавить книгу. Выход.')
             return

@@ -74,7 +74,7 @@ class BookService:
         return None
 
     def get_by_isbn(self, isbn):
-        if not isbn.strip() or not isinstance(isbn, str):
+        if not isinstance(isbn, str) or not isbn.strip():
             return None
 
         for book in self.books:
@@ -90,6 +90,15 @@ class BookService:
 
         if book is None:
             return False
+
+        if isbn is not None:
+            if not isinstance(isbn, str) or not isbn.strip():
+                return False
+        if isbn.strip() != 'неизвестен':
+            existing_book = self.get_by_isbn(isbn.strip())
+
+            if existing_book is not None and existing_book.id != book.id:
+                return False
 
         if not book.update(title=title, author=author, year=year, isbn=isbn, genre=genre):
             return False

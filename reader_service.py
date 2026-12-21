@@ -11,12 +11,19 @@ class ReaderService:
         self.loan_service = loan_service
 
     def register(self, name=None, email=None, phone=None):
-        if not name or not name.strip():
+        if not isinstance(name, str) or not name.strip():
             return None
 
-        if not email or '@' not in email:
+        if not isinstance(email, str):
+            return None
+
+        if not email.strip() or '@' not in email.strip() or ' ' in email.strip():
                return None
-        if self.get_by_email(email):
+
+        if phone is not None and not isinstance(phone, str):
+            return None
+
+        if self.get_by_email(email.strip()):
             return None
 
         reader = Reader(

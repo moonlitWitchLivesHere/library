@@ -69,7 +69,6 @@ class LoanService:
         )
 
         self.loans.append(loan)
-        self.book_service._save()
         self._save()
 
         return loan
@@ -78,30 +77,36 @@ class LoanService:
         if loan_id is None:
             return False
 
-        loan = self.get(loan_id)
-        if not loan:
-            return False
-        if loan.is_returned():
+        loan = self.get(loan_id)\
+
+        if loan is None or loan.is_returned():
             return False
 
         book = self.book_service.get(loan.book_id)
-        if not book:
+
+        if book is None:
             return False
 
-        loan.return_book()
-        book.return_copy()
-        self.book_service._save()
+        if not loan.return_book():
+            return False
+
+        if not self.book_service.return_copy(loan.book_id):
+            loan.returned_at = None
+            return False
+
         self._save()
         return True
 
     def extend_loan(self, loan_id, days):
         if loan_id is None:
             return False
-        if days is None or days <= 0:
-            return False
+
+        if not isinstance(days, int) or days <= 0 or isinstance(days, bool):
+            return None
 
         loan = self.get(loan_id)
-        if not loan:
+
+        if loan is None:
             return False
 
         if not loan.extend(days):

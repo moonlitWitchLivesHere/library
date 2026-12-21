@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-
+from pprint import pformat
 
 
 @dataclass
@@ -54,28 +54,28 @@ class Book:
 
     def update(self, title=None, author=None, year=None, isbn=None, genre=None):
         if title is not None:
-            if not title.strip() or not isinstance(title, str):
+            if not isinstance(title, str) or not title.strip():
                 return False
 
         if author is not None:
-            if not author.strip() or not isinstance(author, str):
+            if not isinstance(author, str) or not author.strip():
                 return False
 
         if year is not None:
             if (
-                not isinstance(year, int)
-                or isinstance(year, bool)
-                or year < 0
-                or year > datetime.now().year
+                    not isinstance(year, int)
+                    or isinstance(year, bool)
+                    or year < 0
+                    or year > datetime.now().year
             ):
                 return False
 
         if isbn is not None:
-            if not isbn.strip() or not isinstance(isbn, str):
+            if not isinstance(isbn, str) or not isbn.strip():
                 return False
 
         if genre is not None:
-            if not genre.strip() or not isinstance(genre, str):
+            if not isinstance(genre, str) or not genre.strip():
                 return False
 
         if title is not None:
@@ -138,15 +138,26 @@ class Reader:
         )
     def update(self, name=None, email=None, phone=None):
         if name is not None:
-            if not name.strip():
+            if not isinstance(name, str) or not name.strip():
                 return False
-            self.name = name.strip()
+
         if email is not None:
-            if '@' not in email or not email.strip():
+            if '@' not in email or not email.strip() or ' ' in email.strip():
                 return False
-            self.email = email.strip().lower()
+
+
+        if phone is not None and not isinstance(phone, str):
+            return False
+
+        if name is not None:
+            self.name = name.strip()
+
+        if email is not None:
+            self.email = email.strip().casefold()
+
         if phone is not None:
-            self.phone = phone.strip() if phone.strip() else None
+            self.phone = phone.strip() or None
+
         return True
 
     def to_dict(self):
@@ -211,8 +222,10 @@ class Loan:
     def extend(self, days):
         if self.is_returned():
             return False
-        if days <= 0:
+
+        if days <= 0 or not isinstance(days, int) or isinstance(days, bool):
             return False
+
         days_delta = timedelta(days=days)
         self.due_date += days_delta
         return True
